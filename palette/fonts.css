@@ -1,10 +1,7 @@
 /* Wet Wednesdays font palette. See docs/FONT-PALETTE.md */
 @import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@700&family=Arimo:wght@400;700&family=Pinyon+Script&display=swap');
 
-@font-face { font-family: 'Monogram T Display'; src: url('../fonts/MonogramTDisplay.ttf'); font-weight: 400; }
-
 :root {
-  --ww-font-monogram: 'Monogram T Display', 'Libre Caslon Text', Georgia, serif;   /* monogram letters, capitals only */
   --ww-font-display: 'Libre Caslon Text', Georgia, 'Times New Roman', serif;  /* initials WW and big headings: bold caps */
   --ww-font-label: 'Arimo', Arial, Helvetica, sans-serif;                    /* small bold caps, wide spacing */
   --ww-font-script: 'Pinyon Script', 'Brush Script MT', cursive;             /* the name 'Wet Wednesdays', 24px or larger */

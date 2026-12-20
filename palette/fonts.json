@@ -26,14 +26,6 @@
       ],
       "role": "Small bold capitals with wide spacing: EST. lines, descriptors, buttons.",
       "get": "https://fonts.google.com/specimen/Arimo"
-    },
-    "monogram": {
-      "family": "Monogram T Display",
-      "weights": [
-        400
-      ],
-      "role": "Monogram letters and big capital display lines. Capitals A to Z only. Supplied by the owner; licence and author not yet recorded.",
-      "file": "fonts/MonogramTDisplay.ttf"
     }
   },
   "text": {

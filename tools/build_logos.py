@@ -1,7 +1,7 @@
 """Builds the Wet Wednesdays logo SVGs (text converted to outlines).
 Run:  python tools/build_logos.py
  Output goes to logos/.
-Colours come from docs/COLOUR-PALETTE.md (burgundy and beige only). Fonts: Libre Caslon Text, Arimo, Pinyon Script (SIL Open Font License). Needs: pip install fonttools uharfbuzz shapely."""
+Colours come from docs/COLOUR-PALETTE.md (burgundy and beige only). Fonts: Libre Caslon Text, Arimo, Pinyon Script (SIL Open Font License). Needs: pip install fonttools uharfbuzz."""
 import os
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
@@ -35,7 +35,6 @@ FACES = {  # display = Libre Caslon Text Bold, label = Arimo Bold, script = Piny
     'display': Face('LibreCaslonText-VF.ttf', 700),
     'label': Face('Arimo-VF.ttf', 700),
     'script': Face('PinyonScript-Regular.ttf'),
-    'mono': Face('MonogramTDisplay.ttf'),      # Monogram T Display (supplied by the owner), capitals only
 }
 
 def text(s, size, x, y, fill, bold=True, track=0, anchor='start', font=None, soft=0):
@@ -147,6 +146,15 @@ _g, _Y, _ = shield(88, 56, 186, 'solid')
 _body = (_g + text('WW', 38, 88, _Y(200), C, True, 0, 'middle') + f'<rect x="168" y="62" width="4" height="170" fill="{B}"/>' +
          text(WET, 36 * K1, 186, 120, B, True, 0, 'start', 'script') + text(WEDS, 36 * K1, 186, 156, B, True, 0, 'start', 'script'))
 logos['lockup-horizontal'] = f'<svg xmlns="http://www.w3.org/2000/svg" width="336" height="204" viewBox="14 46 336 204">{_body}</svg>\n'
+
+# T-shirt versions: the shield without the name (front chest), and the name alone (back, middle top)
+def _front(mode, col):
+    g, Y, sc = shield(190, 30, 292, mode)
+    return svg(g + text(MOTTO, 9.5, 190, Y(116), col, False, 2, 'middle') + text('WW', 66, 190, Y(198), col, True, 0, 'middle') +
+               text('Est.', 24, 167, Y(248), col, True, 0, 'middle', 'script') + text('2026', 12, 214, Y(248), col, False, 3, 'middle'))
+logos['shield-front'] = _front('solid', C)
+logos['shield-outline-front'] = _front('outline', B)
+logos['wordmark'] = f'<svg xmlns="http://www.w3.org/2000/svg" width="380" height="110" viewBox="0 0 380 110">{text(NAME, 60, 190, 70, B, True, 0, "middle", "script")}</svg>\n'
 
 # Stand-alone shields (no text)
 g, _, _ = shield(190, 30, 320, 'solid'); logos['shield-burgundy'] = svg(g, bg=None)

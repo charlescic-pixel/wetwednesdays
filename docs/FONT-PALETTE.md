@@ -1,12 +1,11 @@
 # Font palette
 
-Wet Wednesdays uses **four fonts**, each with one job (the Google Fonts below were chosen to match the three lettering styles in the [Grey Lynn Firehouse](https://greylynnfirehouse.co.nz/) logo, where it all started. They sit inside our [Bauhaus foundation](BAUHAUS.md) and use only the [colour palette](COLOUR-PALETTE.md) (burgundy and beige). The fourth, Monogram T Display, was supplied by the owner (not a Google Font): its licence and author are not recorded yet, so check them before selling garments that use it.
+Wet Wednesdays uses **three fonts**, each with one job. They are free Google Fonts chosen to match the three lettering styles in the [Grey Lynn Firehouse](https://greylynnfirehouse.co.nz/) logo, where it all started. They sit inside our [Bauhaus foundation](BAUHAUS.md) and use only the [colour palette](COLOUR-PALETTE.md) (burgundy and beige).
 
 | Job | Font | Style | Use |
 |---|---|---|---|
 | Name | [Pinyon Script](https://fonts.google.com/specimen/Pinyon+Script) | Regular, written as *Wet Wednesdays* | The brand name wherever it is written out in full, and one short tagline |
 | Initials and headings | [Libre Caslon Text](https://fonts.google.com/specimen/Libre+Caslon+Text) | Bold (700), capitals | The initials **WW** and big headings |
-| Monogram letters | Monogram T Display ([fonts/MonogramTDisplay.ttf](../fonts/MonogramTDisplay.ttf)) | Regular, capitals A to Z only | Monogram letters and big capital display lines. Not for paragraphs. |
 | Label | [Arimo](https://fonts.google.com/specimen/Arimo) | Bold (700), capitals, wide spacing | `EST.` lines, descriptors, buttons |
 | Body text | [Arimo](https://fonts.google.com/specimen/Arimo) | Regular (400) | Website and label text |
 
