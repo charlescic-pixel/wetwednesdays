@@ -1,5 +1,7 @@
 # Wet Wednesdays
 
+> **Design foundation:** everything here is based on the Bauhaus. See [docs/BAUHAUS.md](docs/BAUHAUS.md) and check any new work against it.
+
 I want to create a clothing brand called **Wet Wednesdays**.
 
 ## The idea
@@ -22,6 +24,8 @@ The logo should feel like a local pub badge: relaxed, a bit cheeky, and easy to 
 4. **Cheers.** Two glasses clinking, drawn with a single line. It is a nod to the group of friends getting together.
 
 ### Look and feel
+
+Follow the [Bauhaus foundation](docs/BAUHAUS.md): simple geometric shapes, plain sans-serif lettering, few colours, nothing decorative that does not have a job.
 
 - **Style:** hand-drawn, slightly imperfect, vintage pub signage.
 - **Colours:** deep navy, beer amber and off-white, with a splash of fire-engine red as an accent.
