@@ -10,7 +10,7 @@ Wet Wednesdays was started by a group of friends who get together every Wednesda
 
 ## Where it started
 
-It all began at **The Tapshouse** in Ponsonby, an old fire station that is now a bar.
+It all began at **The Grey Lynn Firehouse** in Grey Lynn, Auckland, a pub with firehouse roots. ([greylynnfirehouse.co.nz](https://greylynnfirehouse.co.nz/))
 
 ## Logo concept
 
@@ -19,7 +19,7 @@ The logo should feel like a local pub badge: relaxed, a bit cheeky, and easy to 
 ### Ideas to explore
 
 1. **The Wet W.** A bold "W" (or "WW") with a water drop or beer-foam drip running off it. Simple enough to work as a small chest print or a cap embroidery.
-2. **Fire station badge.** A round emblem nodding to The Tapshouse's past as a fire station. It could show a beer glass with a flame or a hose-spray, with "Wet Wednesdays" curved around the edge and "Ponsonby" along the bottom.
+2. **Fire station badge.** A round emblem nodding to the firehouse where it all started. It could show a beer glass with a flame or a hose-spray, with "Wet Wednesdays" curved around the edge and "Grey Lynn" along the bottom.
 3. **Wednesday stamp.** A rubber-stamp or bar-tab style mark reading "WED" with a beer-glass ring stain behind it. Casual, and good for hang tags and packaging.
 4. **Cheers.** Two glasses clinking, drawn with a single line. It is a nod to the group of friends getting together.
 
@@ -58,7 +58,7 @@ For Wet Wednesdays, this backs up the minimalist direction: a hydrant and the WW
 
 Answer these questions in a few lines, and check every logo idea against the answers.
 
-- **The business:** what's the name, what do we sell, what's the story? (Friends, Wednesdays, beers, The Tapshouse fire station in Ponsonby.)
+- **The business:** what's the name, what do we sell, what's the story? (Friends, Wednesdays, beers, The Grey Lynn Firehouse.)
 - **The competition:** which other clothing brands look similar, and how are we different?
 - **The audience:** who is the ideal customer, and what three words should they link with the brand?
 - **Taste:** which brands, fonts and colours do we like, and which do we want to avoid?
