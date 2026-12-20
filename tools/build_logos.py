@@ -46,7 +46,7 @@ def text(s, size, x, y, fill, bold=True, track=0, anchor='start', font=None, sof
     sc = size / f.upm
     items = [(i.codepoint, p.x_advance * sc, p.x_offset * sc, p.y_offset * sc) for i, p in zip(buf.glyph_infos, buf.glyph_positions)]
     total = sum(a for _, a, _, _ in items) + track * (len(items) - 1)
-    cx = x - (total / 2 if anchor == 'middle' else 0)
+    cx = x - (total / 2 if anchor == 'middle' else total if anchor == 'end' else 0)
     out = []
     rnd = f' stroke="{fill}" stroke-width="{soft / sc:.1f}" stroke-linejoin="round"' if soft else ''   # soft = px of corner rounding
     for gid, adv, xo, yo in items:
@@ -129,9 +129,9 @@ BARS = [('The Grey Lynn Firehouse', 'Grey Lynn'), ('Good George', 'North Wharf')
         ('Grand Central', 'Ponsonby'), ('Hoppers Bar', 'Ponsonby')]   # venues on the back of the shirt: (bar, suburb)
 _back = ('<g transform="translate(0 60) scale(1 1.3) translate(0 -60)">' + text(NAME, 56, 190, 60, B, True, 0, 'middle', 'script') + '</g>' +   # title made 30% taller
          text('Auckland Bar Tour 2026', 8.5, 57, 94, B, False, 1.5, 'start') +
-         f'<rect x="57" y="98" width="257" height="0.8" fill="{B}"/>' +   # underline under the subtitle
-         ''.join(text(b.upper(), 10, 57, 134 + i * 24, B, True, 1, 'start', 'display') +
-                 text(loc, 8.5, 260, 134 + i * 24, B, False, 0.5, 'start', 'label') for i, (b, loc) in enumerate(BARS)))   # columns: bar, suburb
+         f'<rect x="57" y="98" width="272" height="0.8" fill="{B}"/>' +   # underline under the subtitle
+         ''.join(text(b.upper(), 6.5, 57, 132 + i * 13, B, True, 0.7, 'start', 'display') +
+                 text(loc, 5.8, 329, 132 + i * 13, B, False, 0.4, 'end', 'label') for i, (b, loc) in enumerate(BARS)))   # columns: bar, suburb
 logos['back-print'] = f'<svg xmlns="http://www.w3.org/2000/svg" width="380" height="212" viewBox="0 0 380 212">{_back}</svg>\n'
 logos['wordmark'] = f'<svg xmlns="http://www.w3.org/2000/svg" width="380" height="110" viewBox="0 0 380 110">{text(NAME, 60, 190, 70, B, True, 0, "middle", "script")}</svg>\n'
 
