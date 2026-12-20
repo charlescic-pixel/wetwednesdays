@@ -1,11 +1,12 @@
 # Font palette
 
-Wet Wednesdays uses **three fonts**, each with one job. They are free Google Fonts chosen to match the three lettering styles in the [Grey Lynn Firehouse](https://greylynnfirehouse.co.nz/) logo, where it all started. They sit inside our [Bauhaus foundation](BAUHAUS.md) and use only the [colour palette](COLOUR-PALETTE.md) (burgundy and beige).
+Wet Wednesdays uses **four fonts**, each with one job (the Google Fonts below were chosen to match the three lettering styles in the [Grey Lynn Firehouse](https://greylynnfirehouse.co.nz/) logo, where it all started. They sit inside our [Bauhaus foundation](BAUHAUS.md) and use only the [colour palette](COLOUR-PALETTE.md) (burgundy and beige). The fourth, Monogram T Display, was supplied by the owner (not a Google Font): its licence and author are not recorded yet, so check them before selling garments that use it.
 
 | Job | Font | Style | Use |
 |---|---|---|---|
 | Name | [Pinyon Script](https://fonts.google.com/specimen/Pinyon+Script) | Regular, written as *Wet Wednesdays* | The brand name wherever it is written out in full, and one short tagline |
 | Initials and headings | [Libre Caslon Text](https://fonts.google.com/specimen/Libre+Caslon+Text) | Bold (700), capitals | The initials **WW** and big headings |
+| Monogram letters | Monogram T Display ([fonts/MonogramTDisplay.ttf](../fonts/MonogramTDisplay.ttf)) | Regular, capitals A to Z only | Monogram letters and big capital display lines. Not for paragraphs. |
 | Label | [Arimo](https://fonts.google.com/specimen/Arimo) | Bold (700), capitals, wide spacing | `EST.` lines, descriptors, buttons |
 | Body text | [Arimo](https://fonts.google.com/specimen/Arimo) | Regular (400) | Website and label text |
 
@@ -31,11 +32,22 @@ EVERY WEDNESDAY           <- Label (Arimo Bold, wide spacing), optional
 - **No other fonts.** If you need a font that is not here, ask first.
 - **Burgundy on beige, or beige on burgundy,** the same as the colour palette.
 
+## Wet Wednesdays Caps (our own capitals font)
+
+A real font file you can install: [fonts/WetWednesdaysCaps.ttf](../fonts/WetWednesdaysCaps.ttf). See [fonts/preview.html](../fonts/preview.html) for a specimen.
+
+- Capitals A to Z, numbers 0 to 9 and basic punctuation. Typing lower case gives the same capitals.
+- Made from Libre Caslon Text Bold (SIL Open Font License, so changing and renaming it is allowed), with the letters set tight so the serifs touch and overlap, in the spirit of an interlocked monogram.
+- It does not copy the Firehouse's lettering. It only borrows the idea of tightly joined bold serif capitals.
+- Rebuild it with `python tools/build_font.py`.
+- Use it for big capital headings and the monogram. Do not use it for paragraphs.
+- Limits: no accents, no joined letter pairs, and no edge between overlapping letters, so overlaps merge into one shape.
+
 ## How close are these to the Firehouse fonts?
 
 These are the closest free matches I found, not the exact fonts. The lettering in the Firehouse logo looks custom or from a paid font. I compared about a dozen free serif and script fonts side by side and picked the ones above. The Firehouse website itself loads different fonts (Bonny, Ballet and Arimo), but Bonny is a thin condensed font that does not match the bold lettering in the logo, so I did not use it.
 
-I did not use the Firehouse's logo artwork or its TGLF monogram. It is their mark, so the reference image is kept locally and not in this repo.
+I did not use the Firehouse's logo artwork or its TGLF monogram. It is their mark, so the reference images are kept locally and not in this repo.
 
 ## History
 

@@ -1,7 +1,7 @@
 """Builds the Wet Wednesdays logo SVGs (text converted to outlines).
 Run:  python tools/build_logos.py
  Output goes to logos/.
-Colours come from docs/COLOUR-PALETTE.md (burgundy and beige only). Fonts: Libre Caslon Text, Arimo, Pinyon Script (SIL Open Font License). Needs: pip install fonttools uharfbuzz."""
+Colours come from docs/COLOUR-PALETTE.md (burgundy and beige only). Fonts: Libre Caslon Text, Arimo, Pinyon Script (SIL Open Font License). Needs: pip install fonttools uharfbuzz shapely."""
 import os
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
@@ -35,9 +35,10 @@ FACES = {  # display = Libre Caslon Text Bold, label = Arimo Bold, script = Piny
     'display': Face('LibreCaslonText-VF.ttf', 700),
     'label': Face('Arimo-VF.ttf', 700),
     'script': Face('PinyonScript-Regular.ttf'),
+    'mono': Face('MonogramTDisplay.ttf'),      # Monogram T Display (supplied by the owner), capitals only
 }
 
-def text(s, size, x, y, fill, bold=True, track=0, anchor='start', font=None):
+def text(s, size, x, y, fill, bold=True, track=0, anchor='start', font=None, soft=0):
     """Text as outlined paths. (x, y) = baseline start/middle. font: display | label | script
     (default: display if bold else label)."""
     f = FACES[font or ('display' if bold else 'label')]
@@ -48,13 +49,14 @@ def text(s, size, x, y, fill, bold=True, track=0, anchor='start', font=None):
     total = sum(a for _, a, _, _ in items) + track * (len(items) - 1)
     cx = x - (total / 2 if anchor == 'middle' else 0)
     out = []
+    rnd = f' stroke="{fill}" stroke-width="{soft / sc:.1f}" stroke-linejoin="round"' if soft else ''   # soft = px of corner rounding
     for gid, adv, xo, yo in items:
         name = f.order[gid]
         pen = SVGPathPen(f.gs)
         f.gs[name].draw(pen)
         d = pen.getCommands()
         if d:
-            out.append(f'<path transform="translate({cx + xo:.2f} {y - yo:.2f}) scale({sc:.5f} {-sc:.5f})" d="{d}" fill="{fill}"/>')
+            out.append(f'<path transform="translate({cx + xo:.2f} {y - yo:.2f}) scale({sc:.5f} {-sc:.5f})" d="{d}" fill="{fill}"{rnd}/>')
         cx += adv + track
     return ''.join(out)
 
@@ -67,9 +69,9 @@ def shield(cx, top, h, mode, inner=True):
     fill, line = {'solid': (B, C), 'outline': (C, B), 'rev': (C, B)}[mode]
     g = f'<g transform="translate({tx:.2f} {ty:.2f}) scale({sc:.5f})">'
     if mode == 'outline':
-        g += f'<path d="{SHIELD}" fill="{fill}" stroke="{B}" stroke-width="9" stroke-linejoin="miter"/>'
+        g += f'<path d="{SHIELD}" fill="{fill}" stroke="{B}" stroke-width="9" stroke-linejoin="round"/>'
     else:
-        g += f'<path d="{SHIELD}" fill="{fill}"/>'
+        g += f'<path d="{SHIELD}" fill="{fill}" stroke="{fill}" stroke-width="14" stroke-linejoin="round"/>'
     g += '</g>'
     return g, (lambda y: ty + y * sc), sc
 
@@ -84,7 +86,7 @@ def banner(cx, apex, fill, line, ink, R=300, half=14, size=15, track=1.6):
     Ro, Ri = R + half, R - half
     d = (f"M{P(Ro, -a2)} A{Ro} {Ro} 0 0 1 {P(Ro, a2)} L{P(R, a2 - nt)} L{P(Ri, a2)} "
          f"A{Ri} {Ri} 0 0 0 {P(Ri, -a2)} L{P(R, -a2 + nt)} Z")
-    out = f'<path d="{d}" fill="{fill}" stroke="{line}" stroke-width="3" stroke-linejoin="miter"/>'
+    out = f'<path d="{d}" fill="{fill}" stroke="{line}" stroke-width="4" stroke-linejoin="round"/>'
     f = FACES['label']
     buf = hb.Buffer(); buf.add_str(MOTTO); buf.guess_segment_properties()
     hb.shape(f.hb, buf, {'kern': True, 'liga': False})
