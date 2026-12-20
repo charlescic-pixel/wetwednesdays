@@ -31,15 +31,20 @@ EVERY WEDNESDAY           <- Label (Arimo Bold, wide spacing), optional
 - **No other fonts.** If you need a font that is not here, ask first.
 - **Burgundy on beige, or beige on burgundy,** the same as the colour palette.
 
+## Where the fonts are used on the shirts
+
+- **Front:** the small shield only (motto in Arimo Bold, WW in Libre Caslon Text Bold, "Est." in Pinyon Script, 2026 in Arimo Bold). No name on the front.
+- **Back:** "Wet Wednesdays" in Pinyon Script, large, just under the neck; "Auckland Bar Tour 2026" in Arimo Bold, underlined; then the bar list: bar names in Libre Caslon Text Bold capitals, suburbs in Arimo Bold in normal case, no numbering.
+
 ## Wet Wednesdays Caps (our own capitals font)
 
 A real font file you can install: [fonts/WetWednesdaysCaps.ttf](../fonts/WetWednesdaysCaps.ttf). See [fonts/preview.html](../fonts/preview.html) for a specimen.
 
 - Capitals A to Z, numbers 0 to 9 and basic punctuation. Typing lower case gives the same capitals.
-- Made from Libre Caslon Text Bold (SIL Open Font License, so changing and renaming it is allowed), with the letters set tight so the serifs touch and overlap, in the spirit of an interlocked monogram.
+- Made from Libre Caslon Text Bold (SIL Open Font License, so changing and renaming it is allowed), with the letters set tight so the serifs touch and overlap, so they read as one tight, bold block.
 - It does not copy the Firehouse's lettering. It only borrows the idea of tightly joined bold serif capitals.
 - Rebuild it with `python tools/build_font.py`.
-- Use it for big capital headings and the monogram. Do not use it for paragraphs.
+- Use it for big capital headings. Do not use it for paragraphs.
 - Limits: no accents, no joined letter pairs, and no edge between overlapping letters, so overlaps merge into one shape.
 
 ## How close are these to the Firehouse fonts?

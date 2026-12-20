@@ -65,6 +65,7 @@ html = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Wet W
         'Back: "Wet Wednesdays" with the list of Auckland bars, like a tour shirt. Burgundy and beige only.</p><div class="g">'
         + ''.join(f'<figure><img src="{n}.svg" alt=""><figcaption>{c}</figcaption></figure>' for n, _, _, c in items) + '</div><h2>On a model</h2><p>The shield in the middle of the chest, on a white tee (photo mock-up).</p><div class="g"><figure style="max-width:480px">'
         '<img src="photo-white-tee-centre.png" alt=""><figcaption>5. Front: solid shield, middle of the chest</figcaption></figure>'
-        '<figure style="max-width:480px"><img src="white-tee-back.svg" alt=""><figcaption>6. Back: Wet Wednesdays and the bar list (flat mock-up)</figcaption></figure></div></body></html>')
+        '<figure style="max-width:480px"><img src="photo-white-tee-outline.png" alt=""><figcaption>6. Front: outline shield, middle of the chest</figcaption></figure>'
+        '<figure style="max-width:480px"><img src="white-tee-back.svg" alt=""><figcaption>7. Back: Wet Wednesdays and the bar list (flat mock-up)</figcaption></figure></div></body></html>')
 open(os.path.join(OUT, 'preview.html'), 'w', encoding='utf-8').write(html)
 print('wrote', len(items), 'mock-ups to', os.path.abspath(OUT))

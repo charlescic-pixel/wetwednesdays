@@ -76,35 +76,6 @@ def shield(cx, top, h, mode, inner=True):
 
 MOTTO = 'IN HOC SIGNO BIBAS'
 
-def banner(cx, apex, fill, line, ink, R=300, half=14, size=15, track=1.6):
-    """Curved ribbon with swallow-tail ends across the top; motto set along the arc in Arimo Bold."""
-    import math
-    cy = apex + R
-    P = lambda r, a: f"{cx + r * math.sin(a):.2f} {cy - r * math.cos(a):.2f}"
-    a2, nt = math.asin(150 / R), 0.09
-    Ro, Ri = R + half, R - half
-    d = (f"M{P(Ro, -a2)} A{Ro} {Ro} 0 0 1 {P(Ro, a2)} L{P(R, a2 - nt)} L{P(Ri, a2)} "
-         f"A{Ri} {Ri} 0 0 0 {P(Ri, -a2)} L{P(R, -a2 + nt)} Z")
-    out = f'<path d="{d}" fill="{fill}" stroke="{line}" stroke-width="4" stroke-linejoin="round"/>'
-    f = FACES['label']
-    buf = hb.Buffer(); buf.add_str(MOTTO); buf.guess_segment_properties()
-    hb.shape(f.hb, buf, {'kern': True, 'liga': False})
-    sc = size / f.upm
-    adv = [p_.x_advance * sc for p_ in buf.glyph_positions]
-    total = sum(adv) + track * (len(adv) - 1)
-    Rb = R - size * 0.716 / 2          # baseline radius: cap height centred in the band
-    s_ = -total / 2
-    for info, a_ in zip(buf.glyph_infos, adv):
-        name = f.order[info.codepoint]
-        pen = SVGPathPen(f.gs); f.gs[name].draw(pen); dd = pen.getCommands()
-        th = (s_ + a_ / 2) / Rb
-        if dd:
-            x, y = cx + Rb * math.sin(th), cy - Rb * math.cos(th)
-            out += (f'<g transform="translate({x:.2f} {y:.2f}) rotate({math.degrees(th):.2f}) translate({-a_ / 2:.2f} 0)">'
-                    f'<path transform="scale({sc:.5f} {-sc:.5f})" d="{dd}" fill="{ink}"/></g>')
-        s_ += a_ + track
-    return out
-
 def svg(body, bg=C, size=380):
     b = f'<rect width="{size}" height="{size}" fill="{bg}"/>' if bg else ''
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}">{b}{body}</svg>\n'
@@ -157,8 +128,8 @@ logos['shield-outline-front'] = _front('outline', B)
 BARS = [('The Grey Lynn Firehouse', 'Grey Lynn'), ('Good George', 'North Wharf'),
         ('Grand Central', 'Ponsonby'), ('Hoppers Bar', 'Ponsonby')]   # venues on the back of the shirt: (bar, suburb)
 _back = ('<g transform="translate(0 60) scale(1 1.3) translate(0 -60)">' + text(NAME, 56, 190, 60, B, True, 0, 'middle', 'script') + '</g>' +   # title made 30% taller
-         text('Auckland Bar Tour 2026', 8.5, 190, 94, B, False, 1.5, 'middle') +
-         f'<rect x="125.5" y="98" width="129" height="0.8" fill="{B}"/>' +   # underline under the subtitle
+         text('Auckland Bar Tour 2026', 8.5, 57, 94, B, False, 1.5, 'start') +
+         f'<rect x="57" y="98" width="257" height="0.8" fill="{B}"/>' +   # underline under the subtitle
          ''.join(text(b.upper(), 10, 57, 134 + i * 24, B, True, 1, 'start', 'display') +
                  text(loc, 8.5, 260, 134 + i * 24, B, False, 0.5, 'start', 'label') for i, (b, loc) in enumerate(BARS)))   # columns: bar, suburb
 logos['back-print'] = f'<svg xmlns="http://www.w3.org/2000/svg" width="380" height="212" viewBox="0 0 380 212">{_back}</svg>\n'

@@ -1,5 +1,5 @@
 """Builds 'Wet Wednesdays Caps', a capitals-only display font made from Libre Caslon Text Bold (SIL Open Font License,
-modified and renamed). Letters are set tight so the serifs touch and overlap, echoing an interlocked monogram.
+modified and renamed). Letters are set tight so the serifs touch and overlap, so they read as one tight, bold block.
 Typing lower case gives the same capitals. Run:  python tools/build_font.py   Needs: pip install fonttools"""
 import os
 from fontTools.ttLib import TTFont

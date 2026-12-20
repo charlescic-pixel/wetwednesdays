@@ -92,3 +92,10 @@ Answer these questions in a few lines, and check every logo idea against the ans
 - **Pantone colours** so printers match the colours exactly (CMYK can shift between print runs).
 - **Different layouts (lockups):** shield beside the text, shield above the text, and the shield on its own as an icon.
 - **A small-size version** that stays readable on woven labels and tiny prints.
+
+## Mock-ups (T-shirts)
+
+- **Shirts:** [mockups/preview.html](mockups/preview.html) shows four tees (solid or outline shield, burgundy or beige), front and back. The front has only the small shield in the middle of the chest. The back has "Wet Wednesdays", "Auckland Bar Tour 2026" and the list of Auckland bars with their suburbs.
+- **Model photo:** `mockups/photo-white-tee-centre.png` (shield in the middle of the chest) and `photo-white-tee-outline.png` (outline shield). `photo-white-tee.png` has it on the left chest. `white-tee-back.svg` is the flat back view.
+- **Rebuild:** `python tools/build_logos.py` then `python tools/build_tshirts.py`. The bar list is the `BARS` list in `tools/build_logos.py`.
+- **Preview page:** [palette/brand-preview.html](palette/brand-preview.html) shows the palette, fonts, logos and shirts together.
