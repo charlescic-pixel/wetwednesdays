@@ -59,8 +59,6 @@ def text(s, size, x, y, fill, bold=True, track=0, anchor='start', font=None):
     return ''.join(out)
 
 SHIELD = 'M80 62 C120 62 160 56 190 38 C220 56 260 62 300 62 L300 200 C300 262 245 312 190 350 C135 312 80 262 80 200 Z'   # smooth crest, box x 80-300, y 38-350
-SHIELD_INNER = 'M96 80 C130 80 162 74 190 56 C218 74 250 80 284 80 L284 200 C284 252 238 296 190 328 C142 296 96 252 96 200 Z'
-
 def shield(cx, top, h, mode, inner=True):
     """Crest-style shield. mode: solid (burgundy) | outline (beige, burgundy line) | rev (beige, for burgundy backgrounds).
     Returns svg and a function mapping the 'base' y used by the layouts (shield box y 38-350) to the page."""
@@ -72,8 +70,6 @@ def shield(cx, top, h, mode, inner=True):
         g += f'<path d="{SHIELD}" fill="{fill}" stroke="{B}" stroke-width="9" stroke-linejoin="miter"/>'
     else:
         g += f'<path d="{SHIELD}" fill="{fill}"/>'
-        if inner:
-            g += f'<path d="{SHIELD_INNER}" fill="none" stroke="{line}" stroke-width="2.5"/>'
     g += '</g>'
     return g, (lambda y: ty + y * sc), sc
 
@@ -131,16 +127,7 @@ logos['2-shield-outline'] = svg(g +
     text(NAME, 32 * K1, 190, 352, B, True, 0, 'middle', 'script') +
     banner(190, 14, B, B, C))
 
-# 3. Shield with the geometric WW zigzag
-g, Y, sc = shield(190, 36, 262, 'solid')
-pts = ' '.join(f"{'M' if i == 0 else 'L'}{130 + i * 16.25} {Y(222 if i % 2 else 152):.1f}" for i in range(9))
-logos['3-shield-monogram'] = svg(g +
-    f'<path d="{pts}" fill="none" stroke="{C}" stroke-width="13" stroke-linejoin="bevel" stroke-linecap="butt"/>' +
-    text('EST. 2026', 12, 190, Y(262), C, False, 3, 'middle') +
-    text(NAME, 32 * K1, 190, 352, B, True, 0, 'middle', 'script') +
-    banner(190, 14, C, B, B))
-
-# 4. Lockup + one-colour and reversed versions
+# 3. Lockup + one-colour and reversed versions
 g, Y, sc = shield(88, 56, 186, 'solid')
 mini, _, _ = shield(120, 262, 70, 'solid', inner=False)
 rev, _, _ = shield(220, 265, 56, 'rev', inner=False)
