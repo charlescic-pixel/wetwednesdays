@@ -1,0 +1,11 @@
+{
+  "name": "Wet Wednesdays",
+  "source": "Colours used on greylynnfirehouse.co.nz, where Wet Wednesdays started",
+  "colours": {
+    "firehouse-green": { "hex": "#264E33", "rgb": [38, 78, 51], "role": "Main colour: logo, headings, garments" },
+    "cream": { "hex": "#F9F7EF", "rgb": [249, 247, 239], "role": "Background, labels, tags, paper" },
+    "fire-red": { "hex": "#991C20", "rgb": [153, 28, 32], "role": "Accent: the hydrant, small highlights" },
+    "deep-red": { "hex": "#820E12", "rgb": [130, 14, 18], "role": "Darker accent: hover states, shadows, stitching" },
+    "black": { "hex": "#000000", "rgb": [0, 0, 0], "role": "Text and one-colour prints" }
+  }
+}

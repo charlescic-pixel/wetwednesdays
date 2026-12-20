@@ -1,6 +1,8 @@
 # Wet Wednesdays
 
 > **Design foundation:** everything here is based on the Bauhaus. See [docs/BAUHAUS.md](docs/BAUHAUS.md) and check any new work against it.
+>
+> **Colours:** use only the [colour palette](docs/COLOUR-PALETTE.md) (green, cream, red, black).
 
 I want to create a clothing brand called **Wet Wednesdays**.
 
@@ -28,7 +30,7 @@ The logo should feel like a local pub badge: relaxed, a bit cheeky, and easy to 
 Follow the [Bauhaus foundation](docs/BAUHAUS.md): simple geometric shapes, plain sans-serif lettering, few colours, nothing decorative that does not have a job.
 
 - **Style:** hand-drawn, slightly imperfect, vintage pub signage.
-- **Colours:** deep navy, beer amber and off-white, with a splash of fire-engine red as an accent.
+- **Colours:** use the [brand palette](docs/COLOUR-PALETTE.md): firehouse green, cream, fire red and black.
 - **Type:** a chunky, friendly serif or a worn stencil face for the name.
 - **Must work:** one colour on a black tee, tiny on a woven label, and large on the back of a hoodie.
 

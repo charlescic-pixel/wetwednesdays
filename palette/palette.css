@@ -1,0 +1,8 @@
+/* Wet Wednesdays colour palette. See docs/COLOUR-PALETTE.md */
+:root {
+  --ww-green: #264e33;     /* main colour */
+  --ww-cream: #f9f7ef;     /* background */
+  --ww-red: #991c20;       /* accent */
+  --ww-deep-red: #820e12;  /* darker accent */
+  --ww-black: #000000;     /* text, one-colour prints */
+}
