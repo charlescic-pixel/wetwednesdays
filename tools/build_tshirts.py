@@ -52,9 +52,10 @@ for n, col, lg, _ in items:
 html = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Wet Wednesdays - T-shirt mock-ups</title><style>'
         'body{margin:0;padding:32px;background:#F9F7EF;font-family:Arial,Helvetica,sans-serif;color:#991C20}h1{margin:0 0 6px;font-size:28px}'
         'p{margin:0 0 24px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:24px}figure{margin:0}'
-        'img{display:block;width:100%;height:auto;border:1px solid #e5e5e5}figcaption{margin-top:8px;font-size:14px}</style></head><body>'
+        'img{display:block;width:100%;height:auto;border:1px solid #e5e5e5}figcaption{margin-top:8px;font-size:14px}h2{margin:40px 0 6px;font-size:22px}</style></head><body>'
         '<h1>Wet Wednesdays - T-shirts</h1><p>Front: the shield in the middle of the chest. '
         'Back: "Wet Wednesdays" on the upper back. Burgundy and beige only.</p><div class="g">'
-        + ''.join(f'<figure><img src="{n}.svg" alt=""><figcaption>{c}</figcaption></figure>' for n, _, _, c in items) + '</div></body></html>')
+        + ''.join(f'<figure><img src="{n}.svg" alt=""><figcaption>{c}</figcaption></figure>' for n, _, _, c in items) + '</div><h2>On a model</h2><p>The shield in the middle of the chest, on a white tee (photo mock-up).</p><div class="g"><figure style="max-width:480px">'
+        '<img src="photo-white-tee-centre.png" alt=""><figcaption>5. Solid shield, middle of the chest</figcaption></figure></div></body></html>')
 open(os.path.join(OUT, 'preview.html'), 'w', encoding='utf-8').write(html)
 print('wrote', len(items), 'mock-ups to', os.path.abspath(OUT))
