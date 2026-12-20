@@ -116,7 +116,7 @@ INK = lambda mode: C if mode in ('solid',) else B   # text colour inside a shiel
 g, Y, sc = shield(190, 30, 292, 'solid')
 logos['1-shield'] = svg(g +
     text(MOTTO, 9.5, 190, Y(116), C, False, 2, 'middle') +
-    text('WW', 67, 190, Y(198), C, True, 0, 'middle') +
+    text('WW', 67, 190, Y(198), C, True, 4, 'middle', 'display', soft=2.4) +
     text('Est.', 24, 167, Y(248), C, True, 0, 'middle', 'script') +
     text('2026', 12, 214, Y(248), C, False, 3, 'middle') +
     text(NAME, 32 * K1, 190, 358, B, True, 0, 'middle', 'script'))
@@ -125,7 +125,7 @@ logos['1-shield'] = svg(g +
 g, Y, sc = shield(190, 30, 292, 'outline')
 logos['2-shield-outline'] = svg(g +
     text(MOTTO, 9.5, 190, Y(116), B, False, 2, 'middle') +
-    text('WW', 67, 190, Y(198), B, True, 0, 'middle') +
+    text('WW', 67, 190, Y(198), B, True, 4, 'middle', 'display', soft=2.4) +
     text('Est.', 24, 167, Y(248), B, True, 0, 'middle', 'script') +
     text('2026', 12, 214, Y(248), B, False, 3, 'middle') +
     text(NAME, 32 * K1, 190, 358, B, True, 0, 'middle', 'script'))
@@ -135,7 +135,7 @@ g, Y, sc = shield(88, 56, 186, 'solid')
 mini, _, _ = shield(120, 262, 70, 'solid', inner=False)
 rev, _, _ = shield(220, 265, 56, 'rev', inner=False)
 logos['4-lockup'] = svg(
-    g + text('WW', 38, 88, Y(200), C, True, 0, 'middle') +
+    g + text('WW', 38, 88, Y(200), C, True, 2, 'middle', 'display', soft=1.4) +
     f'<rect x="168" y="62" width="4" height="170" fill="{B}"/>' +
     text(WET, 36 * K1, 186, 120, B, True, 0, 'start', 'script') + text(WEDS, 36 * K1, 186, 156, B, True, 0, 'start', 'script') +
     f'<rect x="40" y="252" width="300" height="3" fill="{B}"/><rect x="188" y="262" width="64" height="64" fill="{B}"/>' +
@@ -143,14 +143,14 @@ logos['4-lockup'] = svg(
 
 # Chest-print lockup: just the shield, divider and name, cropped tight, no background
 _g, _Y, _ = shield(88, 56, 186, 'solid')
-_body = (_g + text('WW', 38, 88, _Y(200), C, True, 0, 'middle') + f'<rect x="168" y="62" width="4" height="170" fill="{B}"/>' +
+_body = (_g + text('WW', 38, 88, _Y(200), C, True, 2, 'middle', 'display', soft=1.4) + f'<rect x="168" y="62" width="4" height="170" fill="{B}"/>' +
          text(WET, 36 * K1, 186, 120, B, True, 0, 'start', 'script') + text(WEDS, 36 * K1, 186, 156, B, True, 0, 'start', 'script'))
 logos['lockup-horizontal'] = f'<svg xmlns="http://www.w3.org/2000/svg" width="336" height="204" viewBox="14 46 336 204">{_body}</svg>\n'
 
 # T-shirt versions: the shield without the name (front chest), and the name alone (back, middle top)
 def _front(mode, col):
     g, Y, sc = shield(190, 30, 292, mode)
-    return svg(g + text(MOTTO, 9.5, 190, Y(116), col, False, 2, 'middle') + text('WW', 67, 190, Y(198), col, True, 0, 'middle') +
+    return svg(g + text(MOTTO, 9.5, 190, Y(116), col, False, 2, 'middle') + text('WW', 67, 190, Y(198), col, True, 4, 'middle', 'display', soft=2.4) +
                text('Est.', 24, 167, Y(248), col, True, 0, 'middle', 'script') + text('2026', 12, 214, Y(248), col, False, 3, 'middle'))
 logos['shield-front'] = _front('solid', C)
 logos['shield-outline-front'] = _front('outline', B)
