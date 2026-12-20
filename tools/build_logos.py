@@ -77,6 +77,37 @@ def shield(cx, top, h, mode, inner=True):
     g += '</g>'
     return g, (lambda y: ty + y * sc), sc
 
+MOTTO = 'IN HOC SIGNO BIBAS'
+
+def banner(cx, apex, fill, line, ink, R=300, half=14, size=15, track=1.6):
+    """Curved ribbon with swallow-tail ends across the top; motto set along the arc in Arimo Bold."""
+    import math
+    cy = apex + R
+    P = lambda r, a: f"{cx + r * math.sin(a):.2f} {cy - r * math.cos(a):.2f}"
+    a2, nt = math.asin(150 / R), 0.09
+    Ro, Ri = R + half, R - half
+    d = (f"M{P(Ro, -a2)} A{Ro} {Ro} 0 0 1 {P(Ro, a2)} L{P(R, a2 - nt)} L{P(Ri, a2)} "
+         f"A{Ri} {Ri} 0 0 0 {P(Ri, -a2)} L{P(R, -a2 + nt)} Z")
+    out = f'<path d="{d}" fill="{fill}" stroke="{line}" stroke-width="3" stroke-linejoin="miter"/>'
+    f = FACES['label']
+    buf = hb.Buffer(); buf.add_str(MOTTO); buf.guess_segment_properties()
+    hb.shape(f.hb, buf, {'kern': True, 'liga': False})
+    sc = size / f.upm
+    adv = [p_.x_advance * sc for p_ in buf.glyph_positions]
+    total = sum(adv) + track * (len(adv) - 1)
+    Rb = R - size * 0.716 / 2          # baseline radius: cap height centred in the band
+    s_ = -total / 2
+    for info, a_ in zip(buf.glyph_infos, adv):
+        name = f.order[info.codepoint]
+        pen = SVGPathPen(f.gs); f.gs[name].draw(pen); dd = pen.getCommands()
+        th = (s_ + a_ / 2) / Rb
+        if dd:
+            x, y = cx + Rb * math.sin(th), cy - Rb * math.cos(th)
+            out += (f'<g transform="translate({x:.2f} {y:.2f}) rotate({math.degrees(th):.2f}) translate({-a_ / 2:.2f} 0)">'
+                    f'<path transform="scale({sc:.5f} {-sc:.5f})" d="{dd}" fill="{ink}"/></g>')
+        s_ += a_ + track
+    return out
+
 def svg(body, bg=C, size=380):
     b = f'<rect width="{size}" height="{size}" fill="{bg}"/>' if bg else ''
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}">{b}{body}</svg>\n'
@@ -84,24 +115,30 @@ def svg(body, bg=C, size=380):
 logos = {}
 INK = lambda mode: C if mode in ('solid',) else B   # text colour inside a shield
 
-# 1. Solid shield: name at the top, big WW
-g, Y, sc = shield(190, 30, 320, 'solid')
+# 1. Solid shield: big WW, name underneath
+g, Y, sc = shield(190, 36, 262, 'solid')
 logos['1-shield'] = svg(g +
-    text(NAME, 27 * K1, 190, Y(130), C, True, 0, 'middle', 'script') +
-    text('WW', 66, 190, Y(206), C, True, 0, 'middle'))
+    text('WW', 62, 190, Y(196), C, True, 0, 'middle') +
+    text('EST. 2026', 12, 190, Y(240), C, False, 3, 'middle') +
+    text(NAME, 32 * K1, 190, 352, B, True, 0, 'middle', 'script') +
+    banner(190, 14, C, B, B))
 
 # 2. Outline shield with the name underneath
-g, Y, sc = shield(190, 26, 266, 'outline')
+g, Y, sc = shield(190, 36, 262, 'outline')
 logos['2-shield-outline'] = svg(g +
     text('WW', 62, 190, Y(196), B, True, 0, 'middle') +
-    text(NAME, 32 * K1, 190, 352, B, True, 0, 'middle', 'script'))
+    text('EST. 2026', 12, 190, Y(240), B, False, 3, 'middle') +
+    text(NAME, 32 * K1, 190, 352, B, True, 0, 'middle', 'script') +
+    banner(190, 14, B, B, C))
 
 # 3. Shield with the geometric WW zigzag
-g, Y, sc = shield(190, 26, 312, 'solid')
+g, Y, sc = shield(190, 36, 262, 'solid')
 pts = ' '.join(f"{'M' if i == 0 else 'L'}{130 + i * 16.25} {Y(222 if i % 2 else 152):.1f}" for i in range(9))
 logos['3-shield-monogram'] = svg(g +
     f'<path d="{pts}" fill="none" stroke="{C}" stroke-width="13" stroke-linejoin="bevel" stroke-linecap="butt"/>' +
-    text(NAME, 27 * K1, 190, Y(130), C, True, 0, 'middle', 'script'))
+    text('EST. 2026', 12, 190, Y(262), C, False, 3, 'middle') +
+    text(NAME, 32 * K1, 190, 352, B, True, 0, 'middle', 'script') +
+    banner(190, 14, C, B, B))
 
 # 4. Lockup + one-colour and reversed versions
 g, Y, sc = shield(88, 56, 186, 'solid')
