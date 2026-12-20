@@ -36,7 +36,7 @@ def shirt(shirt_col, back, extra):
 def tee(shirt_col, front_logo):
     # front: small shield in the middle of the chest; back: name and bar list, upper back
     front = shirt(shirt_col, False, lambda inv: embed(front_logo, inv, 300 - 50, 122, 100))
-    back = shirt(shirt_col, True, lambda inv: embed('back-print', inv, 300 - 145, 166, 290))
+    back = shirt(shirt_col, True, lambda inv: embed('back-print', inv, 300 - 145, 72, 290))
     bg = C if shirt_col == B else '#FFFFFF'
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640"><rect width="1200" height="640" fill="{bg}"/>'
             f'<g>{front}</g><g transform="translate(600 0)">{back}</g></svg>\n')
@@ -52,7 +52,7 @@ for n, col, lg, _ in items:
 
 # Back view to sit beside the model photo: plain white tee, grey studio background, burgundy back print
 _g = (f'<path d="{SHIRT_BACK}" fill="#FFFFFF" stroke="#CFCFD3" stroke-width="2" stroke-linejoin="round"/>'
-      f'<path d="{COLLAR_BACK}" fill="none" stroke="#CFCFD3" stroke-width="2" stroke-linecap="round"/>' + embed('back-print', False, 300 - 145, 166, 290))
+      f'<path d="{COLLAR_BACK}" fill="none" stroke="#CFCFD3" stroke-width="2" stroke-linecap="round"/>' + embed('back-print', False, 300 - 145, 72, 290))
 open(os.path.join(OUT, 'white-tee-back.svg'), 'w', encoding='utf-8').write(
     '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">'
     '<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D9DB"/><stop offset="1" stop-color="#E9E9EA"/></linearGradient></defs>'
