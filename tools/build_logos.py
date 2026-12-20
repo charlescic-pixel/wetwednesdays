@@ -154,6 +154,13 @@ def _front(mode, col):
                text('Est.', 24, 167, Y(248), col, True, 0, 'middle', 'script') + text('2026', 12, 214, Y(248), col, False, 3, 'middle'))
 logos['shield-front'] = _front('solid', C)
 logos['shield-outline-front'] = _front('outline', B)
+BARS = [('The Grey Lynn Firehouse', 'Grey Lynn'), ('Good George', 'North Wharf'),
+        ('Grand Central', 'Ponsonby'), ('Hoppers Bar', 'Ponsonby')]   # venues on the back of the shirt: (bar, suburb)
+_back = (text(NAME, 38, 190, 44, B, True, 0, 'middle', 'script') +
+         text('AUCKLAND BAR TOUR', 10, 190, 72, B, False, 6, 'middle') +
+         ''.join(text(b.upper(), 10, 57, 112 + i * 24, B, True, 1, 'start', 'display') +
+                 text(loc, 8.5, 260, 112 + i * 24, B, False, 0.5, 'start', 'label') for i, (b, loc) in enumerate(BARS)))   # columns: bar, suburb
+logos['back-print'] = f'<svg xmlns="http://www.w3.org/2000/svg" width="380" height="190" viewBox="0 0 380 190">{_back}</svg>\n'
 logos['wordmark'] = f'<svg xmlns="http://www.w3.org/2000/svg" width="380" height="110" viewBox="0 0 380 110">{text(NAME, 60, 190, 70, B, True, 0, "middle", "script")}</svg>\n'
 
 # Stand-alone shields (no text)

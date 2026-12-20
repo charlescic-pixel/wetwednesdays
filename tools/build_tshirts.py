@@ -34,9 +34,9 @@ def shirt(shirt_col, back, extra):
 
 
 def tee(shirt_col, front_logo):
-    # front: small shield in the middle of the chest; back: name, middle top
+    # front: small shield in the middle of the chest; back: name and bar list, upper back
     front = shirt(shirt_col, False, lambda inv: embed(front_logo, inv, 300 - 50, 122, 100))
-    back = shirt(shirt_col, True, lambda inv: embed('wordmark', inv, 300 - 56, 162, 112))
+    back = shirt(shirt_col, True, lambda inv: embed('back-print', inv, 300 - 145, 166, 290))
     bg = C if shirt_col == B else '#FFFFFF'
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640"><rect width="1200" height="640" fill="{bg}"/>'
             f'<g>{front}</g><g transform="translate(600 0)">{back}</g></svg>\n')
@@ -49,13 +49,22 @@ items = [('shield-burgundy-tee', B, 'shield-front', '1. Solid shield on a burgun
          ('outline-beige-tee', C, 'shield-outline-front', '4. Outline shield on a beige tee: front and back')]
 for n, col, lg, _ in items:
     open(os.path.join(OUT, n + '.svg'), 'w', encoding='utf-8').write(tee(col, lg))
+
+# Back view to sit beside the model photo: plain white tee, grey studio background, burgundy back print
+_g = (f'<path d="{SHIRT_BACK}" fill="#FFFFFF" stroke="#CFCFD3" stroke-width="2" stroke-linejoin="round"/>'
+      f'<path d="{COLLAR_BACK}" fill="none" stroke="#CFCFD3" stroke-width="2" stroke-linecap="round"/>' + embed('back-print', False, 300 - 145, 166, 290))
+open(os.path.join(OUT, 'white-tee-back.svg'), 'w', encoding='utf-8').write(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">'
+    '<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D9DB"/><stop offset="1" stop-color="#E9E9EA"/></linearGradient></defs>'
+    f'<rect width="1000" height="1000" fill="url(#bg)"/><g transform="translate(50 20) scale(1.6)">{_g}</g></svg>\n')
 html = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Wet Wednesdays - T-shirt mock-ups</title><style>'
         'body{margin:0;padding:32px;background:#F9F7EF;font-family:Arial,Helvetica,sans-serif;color:#991C20}h1{margin:0 0 6px;font-size:28px}'
         'p{margin:0 0 24px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:24px}figure{margin:0}'
         'img{display:block;width:100%;height:auto;border:1px solid #e5e5e5}figcaption{margin-top:8px;font-size:14px}h2{margin:40px 0 6px;font-size:22px}</style></head><body>'
         '<h1>Wet Wednesdays - T-shirts</h1><p>Front: the shield in the middle of the chest. '
-        'Back: "Wet Wednesdays" on the upper back. Burgundy and beige only.</p><div class="g">'
+        'Back: "Wet Wednesdays" with the list of Auckland bars, like a tour shirt. Burgundy and beige only.</p><div class="g">'
         + ''.join(f'<figure><img src="{n}.svg" alt=""><figcaption>{c}</figcaption></figure>' for n, _, _, c in items) + '</div><h2>On a model</h2><p>The shield in the middle of the chest, on a white tee (photo mock-up).</p><div class="g"><figure style="max-width:480px">'
-        '<img src="photo-white-tee-centre.png" alt=""><figcaption>5. Solid shield, middle of the chest</figcaption></figure></div></body></html>')
+        '<img src="photo-white-tee-centre.png" alt=""><figcaption>5. Front: solid shield, middle of the chest</figcaption></figure>'
+        '<figure style="max-width:480px"><img src="white-tee-back.svg" alt=""><figcaption>6. Back: Wet Wednesdays and the bar list (flat mock-up)</figcaption></figure></div></body></html>')
 open(os.path.join(OUT, 'preview.html'), 'w', encoding='utf-8').write(html)
 print('wrote', len(items), 'mock-ups to', os.path.abspath(OUT))
