@@ -113,23 +113,23 @@ def svg(body, bg=C, size=380):
 logos = {}
 INK = lambda mode: C if mode in ('solid',) else B   # text colour inside a shield
 
-# 1. Solid shield: WW and EST. 2026 inside, name underneath
-g, Y, sc = shield(190, 44, 262, 'solid')
+# 1. Solid shield: motto, WW and Est. 2026 inside, name underneath (no banner)
+g, Y, sc = shield(190, 30, 292, 'solid')
 logos['1-shield'] = svg(g +
-    text('WW', 68, 190, Y(194), C, True, 0, 'middle') +
-    text('Est.', 24, 167, Y(246), C, True, 0, 'middle', 'script') +
-    text('2026', 12, 214, Y(246), C, False, 3, 'middle') +
-    text(NAME, 32 * K1, 190, 352, B, True, 0, 'middle', 'script') +
-    banner(190, 14, C, B, B))
+    text(MOTTO, 9.5, 190, Y(116), C, False, 2, 'middle') +
+    text('WW', 66, 190, Y(198), C, True, 0, 'middle') +
+    text('Est.', 24, 167, Y(248), C, True, 0, 'middle', 'script') +
+    text('2026', 12, 214, Y(248), C, False, 3, 'middle') +
+    text(NAME, 32 * K1, 190, 358, B, True, 0, 'middle', 'script'))
 
 # 2. Outline shield: same layout
-g, Y, sc = shield(190, 44, 262, 'outline')
+g, Y, sc = shield(190, 30, 292, 'outline')
 logos['2-shield-outline'] = svg(g +
-    text('WW', 68, 190, Y(194), B, True, 0, 'middle') +
-    text('Est.', 24, 167, Y(246), B, True, 0, 'middle', 'script') +
-    text('2026', 12, 214, Y(246), B, False, 3, 'middle') +
-    text(NAME, 32 * K1, 190, 352, B, True, 0, 'middle', 'script') +
-    banner(190, 14, B, B, C))
+    text(MOTTO, 9.5, 190, Y(116), B, False, 2, 'middle') +
+    text('WW', 66, 190, Y(198), B, True, 0, 'middle') +
+    text('Est.', 24, 167, Y(248), B, True, 0, 'middle', 'script') +
+    text('2026', 12, 214, Y(248), B, False, 3, 'middle') +
+    text(NAME, 32 * K1, 190, 358, B, True, 0, 'middle', 'script'))
 
 # 3. Lockup + one-colour and reversed versions
 g, Y, sc = shield(88, 56, 186, 'solid')
