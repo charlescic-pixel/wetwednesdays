@@ -31,8 +31,8 @@ Source: the Bauhaus Manifesto and Programme, written by Walter Gropius for the S
 These are my interpretation of the manifesto, applied to our visual work.
 
 1. **Geometry first.** Build marks from simple shapes: circle, square, triangle and straight lines.
-2. **Plain sans-serif lettering,** with clear, even spacing. Lettering is a craft, so draw it with care.
-3. **Few colours.** One main colour plus an accent. We use the [brand colour palette](COLOUR-PALETTE.md) (firehouse green, cream, fire red, black).
+2. **Lettering:** use only the [font palette](FONT-PALETTE.md) (Pinyon Script for the name, a bold serif for the WW initials, and bold spaced capitals for labels). Lettering is a craft, so set it with care and keep the spacing even.
+3. **Few colours.** One main colour plus an accent. We use the [brand colour palette](COLOUR-PALETTE.md) (burgundy and beige only).
 4. **Remove decoration** that has no job to do.
 5. **One-colour first.** If it does not work in one colour, it does not work.
 6. **Make it, then test it** on real items before calling it done.

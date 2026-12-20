@@ -1,0 +1,44 @@
+{
+  "name": "Wet Wednesdays",
+  "source": "Closest free matches to the three lettering styles in the Grey Lynn Firehouse logo (reference image kept locally in reference/)",
+  "fonts": {
+    "name": {
+      "family": "Pinyon Script",
+      "weights": [
+        400
+      ],
+      "role": "The brand name written out in full as 'Wet Wednesdays' (never all capitals), plus one short tagline. Keep it 24px or larger.",
+      "get": "https://fonts.google.com/specimen/Pinyon+Script"
+    },
+    "display": {
+      "family": "Libre Caslon Text",
+      "weights": [
+        700
+      ],
+      "role": "The initials WW and big headings. Bold capitals.",
+      "get": "https://fonts.google.com/specimen/Libre+Caslon+Text",
+      "alternative": "Frank Ruhl Libre 900"
+    },
+    "label": {
+      "family": "Arimo",
+      "weights": [
+        700
+      ],
+      "role": "Small bold capitals with wide spacing: EST. lines, descriptors, buttons.",
+      "get": "https://fonts.google.com/specimen/Arimo"
+    }
+  },
+  "text": {
+    "family": "Arimo",
+    "weights": [
+      400,
+      700
+    ],
+    "role": "Body text on the website and labels (the same family as the label font)."
+  },
+  "fallbacks": {
+    "display": "Georgia, 'Times New Roman', serif",
+    "label": "Arial, Helvetica, sans-serif",
+    "script": "'Brush Script MT', cursive"
+  }
+}

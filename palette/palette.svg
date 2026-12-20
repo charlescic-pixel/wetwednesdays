@@ -1,15 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
-  <rect width="900" height="260" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="260" viewBox="0 0 560 260">
+  <rect width="560" height="260" fill="#ffffff"/>
   <g font-family="Arial, Helvetica, sans-serif" font-size="14">
-    <rect x="20" y="20" width="160" height="160" fill="#264E33"/>
-    <rect x="200" y="20" width="160" height="160" fill="#F9F7EF" stroke="#dddddd"/>
-    <rect x="380" y="20" width="160" height="160" fill="#991C20"/>
-    <rect x="560" y="20" width="160" height="160" fill="#820E12"/>
-    <rect x="740" y="20" width="140" height="160" fill="#000000"/>
-    <text x="20" y="206" font-weight="bold">Firehouse green</text><text x="20" y="226">#264E33</text>
-    <text x="200" y="206" font-weight="bold">Cream</text><text x="200" y="226">#F9F7EF</text>
-    <text x="380" y="206" font-weight="bold">Fire red</text><text x="380" y="226">#991C20</text>
-    <text x="560" y="206" font-weight="bold">Deep red</text><text x="560" y="226">#820E12</text>
-    <text x="740" y="206" font-weight="bold">Black</text><text x="740" y="226">#000000</text>
+    <rect x="20" y="20" width="240" height="160" fill="#991C20"/>
+    <rect x="300" y="20" width="240" height="160" fill="#F9F7EF" stroke="#dddddd"/>
+    <text x="20" y="206" font-weight="bold">Burgundy</text><text x="20" y="226">#991C20</text>
+    <text x="300" y="206" font-weight="bold">Beige</text><text x="300" y="226">#F9F7EF</text>
   </g>
 </svg>

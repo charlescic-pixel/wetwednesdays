@@ -2,7 +2,9 @@
 
 > **Design foundation:** everything here is based on the Bauhaus. See [docs/BAUHAUS.md](docs/BAUHAUS.md) and check any new work against it.
 >
-> **Colours:** use only the [colour palette](docs/COLOUR-PALETTE.md) (green, cream, red, black).
+> **Colours:** use only the [colour palette](docs/COLOUR-PALETTE.md) (burgundy and beige only).
+>
+> **Fonts:** use only the [font palette](docs/FONT-PALETTE.md) (Pinyon Script for the name, Libre Caslon Text for WW, Arimo for labels).
 
 I want to create a clothing brand called **Wet Wednesdays**.
 
@@ -27,10 +29,10 @@ The logo should feel like a local pub badge: relaxed, a bit cheeky, and easy to 
 
 ### Look and feel
 
-Follow the [Bauhaus foundation](docs/BAUHAUS.md): simple geometric shapes, plain sans-serif lettering, few colours, nothing decorative that does not have a job.
+Follow the [Bauhaus foundation](docs/BAUHAUS.md): simple geometric shapes, the [font palette](docs/FONT-PALETTE.md) for lettering, few colours, nothing decorative that does not have a job.
 
 - **Style:** hand-drawn, slightly imperfect, vintage pub signage.
-- **Colours:** use the [brand palette](docs/COLOUR-PALETTE.md): firehouse green, cream, fire red and black.
+- **Colours:** use the [brand palette](docs/COLOUR-PALETTE.md): burgundy and beige only.
 - **Type:** a chunky, friendly serif or a worn stencil face for the name.
 - **Must work:** one colour on a black tee, tiny on a woven label, and large on the back of a hoodie.
 
@@ -54,7 +56,7 @@ A good logo is:
 - **Versatile:** it has to work tiny (a woven label) and huge (the back of a hoodie), and in one colour as well as full colour.
 - **Timeless:** avoid trends, because they date quickly.
 
-For Wet Wednesdays, this backs up the minimalist direction: a hydrant and the WW initials in a simple, one-colour mark.
+For Wet Wednesdays, this backs up the minimalist direction: a shield and the WW initials in a simple, one-colour mark.
 
 ### Before drawing anything: write a short brief
 
@@ -68,8 +70,8 @@ Answer these questions in a few lines, and check every logo idea against the ans
 ### Coming up with ideas
 
 - **Start on paper.** Sketch everything, including the bad ideas. Keep going until a few have real potential.
-- **Word mapping:** write a word in the middle of a page (for example "Wednesday" or "firehouse") and branch out with every related word. The hydrant could come from this.
-- **Picture mapping:** do the same with small drawings of icons and shapes, then look for ways to combine two of them, such as a hydrant and a beer tap.
+- **Word mapping:** write a word in the middle of a page (for example "Wednesday" or "firehouse") and branch out with every related word. The shield could come from this.
+- **Picture mapping:** do the same with small drawings of icons and shapes, then look for ways to combine two of them, such as a shield and a beer glass.
 - **Tell a story:** the logo can hint at the friends, the Wednesday ritual and the fire station.
 - **Make a mood board** of images, fonts and logos with the right feel before settling on a direction.
 - **Stuck?** Take a break, go for a walk and come back later.
@@ -88,5 +90,5 @@ Answer these questions in a few lines, and check every logo idea against the ans
 - **PNG** (with a transparent background) and **JPG** for the website and social media.
 - **Colour versions:** full colour, single colour black, and white. A white version needs the lines slightly thinner so it doesn't look heavier on a dark background.
 - **Pantone colours** so printers match the colours exactly (CMYK can shift between print runs).
-- **Different layouts (lockups):** hydrant beside the text, hydrant above the text, and the hydrant on its own as an icon.
+- **Different layouts (lockups):** shield beside the text, shield above the text, and the shield on its own as an icon.
 - **A small-size version** that stays readable on woven labels and tiny prints.

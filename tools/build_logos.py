@@ -1,0 +1,125 @@
+"""Builds the Wet Wednesdays logo SVGs (text converted to outlines).
+Run:  python tools/build_logos.py
+ Output goes to logos/.
+Colours come from docs/COLOUR-PALETTE.md (burgundy and beige only). Fonts: Libre Caslon Text, Arimo, Pinyon Script (SIL Open Font License). Needs: pip install fonttools uharfbuzz."""
+import os
+from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
+from fontTools.pens.svgPathPen import SVGPathPen
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ALLCAPS = os.environ.get('ALLCAPS') == '1'   # ALLCAPS=1 tries the name in capitals (Pinyon Script caps): hard to read, so not the default
+OUT = os.path.join(HERE, '..', 'logos')
+OUTDIR = os.path.join(OUT, 'allcaps') if ALLCAPS else OUT
+NAME, WET, WEDS = ('WET WEDNESDAYS', 'WET', 'WEDNESDAYS') if ALLCAPS else ('Wet Wednesdays', 'Wet', 'Wednesdays')
+K1 = 0.6 if ALLCAPS else 1   # capitals are wider, so the name is set a little smaller
+FONTS = os.path.join(OUT, 'fonts')
+
+B, C = '#991C20', '#F9F7EF'   # burgundy, beige: the only two brand colours
+G = R = D = K = B
+
+import io
+import uharfbuzz as hb
+
+class Face:
+    """A font instance (bold where variable), shaped with HarfBuzz so kerning is kept."""
+    def __init__(self, filename, wght=None):
+        tt = TTFont(os.path.join(FONTS, filename))
+        if wght and 'fvar' in tt:
+            tt = instantiateVariableFont(tt, {'wght': wght})
+        buf = io.BytesIO(); tt.save(buf); data = buf.getvalue()
+        self.tt = tt; self.gs = tt.getGlyphSet(); self.order = tt.getGlyphOrder(); self.upm = tt['head'].unitsPerEm
+        self.hb = hb.Font(hb.Face(data))
+
+FACES = {  # display = Libre Caslon Text Bold, label = Arimo Bold, script = Pinyon Script
+    'display': Face('LibreCaslonText-VF.ttf', 700),
+    'label': Face('Arimo-VF.ttf', 700),
+    'script': Face('PinyonScript-Regular.ttf'),
+}
+
+def text(s, size, x, y, fill, bold=True, track=0, anchor='start', font=None):
+    """Text as outlined paths. (x, y) = baseline start/middle. font: display | label | script
+    (default: display if bold else label)."""
+    f = FACES[font or ('display' if bold else 'label')]
+    buf = hb.Buffer(); buf.add_str(s); buf.guess_segment_properties()
+    hb.shape(f.hb, buf, {'kern': True, 'liga': False})
+    sc = size / f.upm
+    items = [(i.codepoint, p.x_advance * sc, p.x_offset * sc, p.y_offset * sc) for i, p in zip(buf.glyph_infos, buf.glyph_positions)]
+    total = sum(a for _, a, _, _ in items) + track * (len(items) - 1)
+    cx = x - (total / 2 if anchor == 'middle' else 0)
+    out = []
+    for gid, adv, xo, yo in items:
+        name = f.order[gid]
+        pen = SVGPathPen(f.gs)
+        f.gs[name].draw(pen)
+        d = pen.getCommands()
+        if d:
+            out.append(f'<path transform="translate({cx + xo:.2f} {y - yo:.2f}) scale({sc:.5f} {-sc:.5f})" d="{d}" fill="{fill}"/>')
+        cx += adv + track
+    return ''.join(out)
+
+SHIELD = 'M80 62 C120 62 160 56 190 38 C220 56 260 62 300 62 L300 200 C300 262 245 312 190 350 C135 312 80 262 80 200 Z'   # smooth crest, box x 80-300, y 38-350
+SHIELD_INNER = 'M96 80 C130 80 162 74 190 56 C218 74 250 80 284 80 L284 200 C284 252 238 296 190 328 C142 296 96 252 96 200 Z'
+
+def shield(cx, top, h, mode, inner=True):
+    """Crest-style shield. mode: solid (burgundy) | outline (beige, burgundy line) | rev (beige, for burgundy backgrounds).
+    Returns svg and a function mapping the 'base' y used by the layouts (shield box y 38-350) to the page."""
+    sc = h / 312
+    tx, ty = cx - 190 * sc, top - 38 * sc
+    fill, line = {'solid': (B, C), 'outline': (C, B), 'rev': (C, B)}[mode]
+    g = f'<g transform="translate({tx:.2f} {ty:.2f}) scale({sc:.5f})">'
+    if mode == 'outline':
+        g += f'<path d="{SHIELD}" fill="{fill}" stroke="{B}" stroke-width="9" stroke-linejoin="miter"/>'
+    else:
+        g += f'<path d="{SHIELD}" fill="{fill}"/>'
+        if inner:
+            g += f'<path d="{SHIELD_INNER}" fill="none" stroke="{line}" stroke-width="2.5"/>'
+    g += '</g>'
+    return g, (lambda y: ty + y * sc), sc
+
+def svg(body, bg=C, size=380):
+    b = f'<rect width="{size}" height="{size}" fill="{bg}"/>' if bg else ''
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}">{b}{body}</svg>\n'
+
+logos = {}
+INK = lambda mode: C if mode in ('solid',) else B   # text colour inside a shield
+
+# 1. Solid shield: name at the top, big WW
+g, Y, sc = shield(190, 30, 320, 'solid')
+logos['1-shield'] = svg(g +
+    text(NAME, 27 * K1, 190, Y(130), C, True, 0, 'middle', 'script') +
+    text('WW', 66, 190, Y(206), C, True, 0, 'middle'))
+
+# 2. Outline shield with the name underneath
+g, Y, sc = shield(190, 26, 266, 'outline')
+logos['2-shield-outline'] = svg(g +
+    text('WW', 62, 190, Y(196), B, True, 0, 'middle') +
+    text(NAME, 32 * K1, 190, 352, B, True, 0, 'middle', 'script'))
+
+# 3. Shield with the geometric WW zigzag
+g, Y, sc = shield(190, 26, 312, 'solid')
+pts = ' '.join(f"{'M' if i == 0 else 'L'}{130 + i * 16.25} {Y(222 if i % 2 else 152):.1f}" for i in range(9))
+logos['3-shield-monogram'] = svg(g +
+    f'<path d="{pts}" fill="none" stroke="{C}" stroke-width="13" stroke-linejoin="bevel" stroke-linecap="butt"/>' +
+    text(NAME, 27 * K1, 190, Y(130), C, True, 0, 'middle', 'script'))
+
+# 4. Lockup + one-colour and reversed versions
+g, Y, sc = shield(88, 56, 186, 'solid')
+mini, _, _ = shield(120, 262, 70, 'solid', inner=False)
+rev, _, _ = shield(220, 265, 56, 'rev', inner=False)
+logos['4-lockup'] = svg(
+    g + text('WW', 38, 88, Y(200), C, True, 0, 'middle') +
+    f'<rect x="168" y="62" width="4" height="170" fill="{B}"/>' +
+    text(WET, 36 * K1, 186, 120, B, True, 0, 'start', 'script') + text(WEDS, 36 * K1, 186, 156, B, True, 0, 'start', 'script') +
+    f'<rect x="40" y="252" width="300" height="3" fill="{B}"/><rect x="188" y="262" width="64" height="64" fill="{B}"/>' +
+    mini + rev + text('ONE COLOUR', 9, 190, 358, B, False, 3, 'middle'))
+
+# Stand-alone shields (no text)
+g, _, _ = shield(190, 30, 320, 'solid'); logos['shield-burgundy'] = svg(g, bg=None)
+g, _, _ = shield(190, 30, 320, 'rev'); logos['shield-beige-on-burgundy'] = svg(g, bg=B)
+
+os.makedirs(OUTDIR, exist_ok=True)
+for name, sv in logos.items():
+    with open(os.path.join(OUTDIR, name + '.svg'), 'w', encoding='utf-8') as f:
+        f.write(sv)
+print('wrote', len(logos), 'files to', os.path.abspath(OUTDIR))

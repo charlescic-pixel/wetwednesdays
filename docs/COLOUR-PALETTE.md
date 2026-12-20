@@ -1,32 +1,30 @@
 # Colour palette
 
-This is the palette for everything Wet Wednesdays: logo, clothing, labels, website and packaging. It comes from the colours used on [The Grey Lynn Firehouse website](https://greylynnfirehouse.co.nz/), where it all started. It sits inside our [Bauhaus foundation](BAUHAUS.md): few colours, flat shapes, nothing decorative.
+Wet Wednesdays uses **two colours only**: burgundy and beige. They come from the design colours on [The Grey Lynn Firehouse website](https://greylynnfirehouse.co.nz/), where it all started. They sit inside our [Bauhaus foundation](BAUHAUS.md): few colours, flat shapes, nothing decorative.
 
 | Name | Hex | RGB | Use |
 |---|---|---|---|
-| Firehouse green | `#264E33` | 38, 78, 51 | Main colour: logo, headings, garments |
-| Cream | `#F9F7EF` | 249, 247, 239 | Background, labels, tags, paper |
-| Fire red | `#991C20` | 153, 28, 32 | Accent: the hydrant, small highlights |
-| Deep red | `#820E12` | 130, 14, 18 | Darker accent: hover states, shadows, stitching |
-| Black | `#000000` | 0, 0, 0 | Text and one-colour prints |
+| Burgundy | `#991C20` | 153, 28, 32 | Main colour: logo, text, garments, every shape and line |
+| Beige | `#F9F7EF` | 249, 247, 239 | Background, labels, tags, paper, and text on burgundy |
 
 ## Rules
 
-- **Green and cream carry the brand.** Most of any design should be these two.
-- **Red is the accent.** Use it sparingly, for example on the hydrant. Never red text on green.
-- **Black is for text and one-colour work,** not for large areas.
-- **No other colours.** The earlier red, yellow and blue Bauhaus concepts in Figma were placeholders and are replaced by this palette. The Bauhaus rules about shape and simplicity still apply.
-- **One-colour first.** Every logo must also work in solid green, solid black, and reversed (cream on green).
+- **Only these two colours.** No black, white, green, grey or extra reds, and no tints or gradients.
+- **Burgundy on beige, or beige on burgundy.** Those are the only two combinations.
+- **Every logo is one colour by nature.** Burgundy on beige is the main version, and beige on burgundy is the reversed version. There is no separate "full colour" version.
+- **Details are made with gaps,** not extra colours. For example, the shield has a thin beige line inset from its edge.
+- **Text is burgundy** (or beige on burgundy).
 
 ## Contrast (checked)
 
 | Combination | Ratio | Result |
 |---|---|---|
-| Green on cream | 8.8 : 1 | Passes for all text sizes |
-| Cream on green | 8.8 : 1 | Passes for all text sizes |
-| Fire red on cream | 7.7 : 1 | Passes for all text sizes |
-| Deep red on cream | 9.7 : 1 | Passes for all text sizes |
-| Black on cream | 19.6 : 1 | Passes for all text sizes |
+| Burgundy on beige | 7.7 : 1 | Passes for all text sizes |
+| Beige on burgundy | 7.7 : 1 | Passes for all text sizes |
+
+## History
+
+Earlier versions of this page listed a green, a deep red, white and black. The green was a mistake: it only appears in the website's code as a leftover fallback value. All of those were removed, and the palette was cut to burgundy and beige.
 
 ## Files for reference
 
@@ -36,5 +34,4 @@ This is the palette for everything Wet Wednesdays: logo, clothing, labels, websi
 
 ## Still to do
 
-- Pick matching Pantone colours before printing (needed for exact matches).
-- Rebuild the logos in Figma using this palette.
+- Pick matching Pantone colours before printing. Two Pantone inks keep printing cheap and exact.
