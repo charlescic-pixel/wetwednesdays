@@ -59,7 +59,7 @@ def text(s, size, x, y, fill, bold=True, track=0, anchor='start', font=None, sof
         cx += adv + track
     return ''.join(out)
 
-SHIELD = 'M80 62 C120 62 160 56 190 38 C220 56 260 62 300 62 L300 200 C300 262 245 312 190 350 C135 312 80 262 80 200 Z'   # smooth crest, box x 80-300, y 38-350
+SHIELD = 'M80 62 C120 62 160 56 190 38 C220 56 260 62 300 62 L300 200 C300 252 245 289 190 320 C135 289 80 252 80 200 Z'   # smooth crest, box x 80-300, y 38-320
 def shield(cx, top, h, mode, inner=True):
     """Crest-style shield. mode: solid (burgundy) | outline (beige, burgundy line) | rev (beige, for burgundy backgrounds).
     Returns svg and a function mapping the 'base' y used by the layouts (shield box y 38-350) to the page."""
@@ -90,7 +90,7 @@ logos['1-shield'] = svg(g +
     text('WW', 67, 190, Y(198), C, True, 4, 'middle', 'display', soft=2.4) +
     text('Est.', 24, 167, Y(248), C, True, 0, 'middle', 'script') +
     text('2026', 12, 214, Y(248), C, False, 3, 'middle') +
-    text(NAME, 32 * K1, 190, 358, B, True, 0, 'middle', 'script'))
+    text(NAME, 32 * K1, 190, 330, B, True, 0, 'middle', 'script'))
 
 # 2. Outline shield: same layout
 g, Y, sc = shield(190, 30, 292, 'outline')
@@ -99,7 +99,7 @@ logos['2-shield-outline'] = svg(g +
     text('WW', 67, 190, Y(198), B, True, 4, 'middle', 'display', soft=2.4) +
     text('Est.', 24, 167, Y(248), B, True, 0, 'middle', 'script') +
     text('2026', 12, 214, Y(248), B, False, 3, 'middle') +
-    text(NAME, 32 * K1, 190, 358, B, True, 0, 'middle', 'script'))
+    text(NAME, 32 * K1, 190, 330, B, True, 0, 'middle', 'script'))
 
 # 3. Lockup + one-colour and reversed versions
 g, Y, sc = shield(88, 56, 186, 'solid')
