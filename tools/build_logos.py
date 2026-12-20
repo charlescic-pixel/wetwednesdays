@@ -113,19 +113,21 @@ def svg(body, bg=C, size=380):
 logos = {}
 INK = lambda mode: C if mode in ('solid',) else B   # text colour inside a shield
 
-# 1. Solid shield: big WW, name underneath
-g, Y, sc = shield(190, 36, 262, 'solid')
+# 1. Solid shield: WW and EST. 2026 inside, name underneath
+g, Y, sc = shield(190, 44, 262, 'solid')
 logos['1-shield'] = svg(g +
-    text('WW', 62, 190, Y(196), C, True, 0, 'middle') +
-    text('EST. 2026', 12, 190, Y(240), C, False, 3, 'middle') +
+    text('WW', 68, 190, Y(194), C, True, 0, 'middle') +
+    text('Est.', 24, 167, Y(246), C, True, 0, 'middle', 'script') +
+    text('2026', 12, 214, Y(246), C, False, 3, 'middle') +
     text(NAME, 32 * K1, 190, 352, B, True, 0, 'middle', 'script') +
     banner(190, 14, C, B, B))
 
-# 2. Outline shield with the name underneath
-g, Y, sc = shield(190, 36, 262, 'outline')
+# 2. Outline shield: same layout
+g, Y, sc = shield(190, 44, 262, 'outline')
 logos['2-shield-outline'] = svg(g +
-    text('WW', 62, 190, Y(196), B, True, 0, 'middle') +
-    text('EST. 2026', 12, 190, Y(240), B, False, 3, 'middle') +
+    text('WW', 68, 190, Y(194), B, True, 0, 'middle') +
+    text('Est.', 24, 167, Y(246), B, True, 0, 'middle', 'script') +
+    text('2026', 12, 214, Y(246), B, False, 3, 'middle') +
     text(NAME, 32 * K1, 190, 352, B, True, 0, 'middle', 'script') +
     banner(190, 14, B, B, C))
 
@@ -139,6 +141,12 @@ logos['4-lockup'] = svg(
     text(WET, 36 * K1, 186, 120, B, True, 0, 'start', 'script') + text(WEDS, 36 * K1, 186, 156, B, True, 0, 'start', 'script') +
     f'<rect x="40" y="252" width="300" height="3" fill="{B}"/><rect x="188" y="262" width="64" height="64" fill="{B}"/>' +
     mini + rev + text('ONE COLOUR', 9, 190, 358, B, False, 3, 'middle'))
+
+# Chest-print lockup: just the shield, divider and name, cropped tight, no background
+_g, _Y, _ = shield(88, 56, 186, 'solid')
+_body = (_g + text('WW', 38, 88, _Y(200), C, True, 0, 'middle') + f'<rect x="168" y="62" width="4" height="170" fill="{B}"/>' +
+         text(WET, 36 * K1, 186, 120, B, True, 0, 'start', 'script') + text(WEDS, 36 * K1, 186, 156, B, True, 0, 'start', 'script'))
+logos['lockup-horizontal'] = f'<svg xmlns="http://www.w3.org/2000/svg" width="336" height="204" viewBox="14 46 336 204">{_body}</svg>\n'
 
 # Stand-alone shields (no text)
 g, _, _ = shield(190, 30, 320, 'solid'); logos['shield-burgundy'] = svg(g, bg=None)
