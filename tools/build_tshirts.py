@@ -1,4 +1,4 @@
-"""Builds T-shirt mock-ups: front view with the shield logo (no name) on the left chest, and back view with
+"""Builds T-shirt mock-ups: front view with the shield logo (no name) in the middle of the chest, and back view with
 "Wet Wednesdays" at the middle top. Run:  python tools/build_tshirts.py   Output goes to mockups/.
 Colours: burgundy and beige only. Run tools/build_logos.py first (it makes the shield-front and wordmark files)."""
 import os, re
@@ -34,8 +34,8 @@ def shirt(shirt_col, back, extra):
 
 
 def tee(shirt_col, front_logo):
-    # front: small shield on the wearer's left chest (right-hand side as you look at it); back: name, middle top
-    front = shirt(shirt_col, False, lambda inv: embed(front_logo, inv, 388 - 50, 122, 100))
+    # front: small shield in the middle of the chest; back: name, middle top
+    front = shirt(shirt_col, False, lambda inv: embed(front_logo, inv, 300 - 50, 122, 100))
     back = shirt(shirt_col, True, lambda inv: embed('wordmark', inv, 300 - 56, 162, 112))
     bg = C if shirt_col == B else '#FFFFFF'
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640"><rect width="1200" height="640" fill="{bg}"/>'
@@ -53,7 +53,7 @@ html = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Wet W
         'body{margin:0;padding:32px;background:#F9F7EF;font-family:Arial,Helvetica,sans-serif;color:#991C20}h1{margin:0 0 6px;font-size:28px}'
         'p{margin:0 0 24px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:24px}figure{margin:0}'
         'img{display:block;width:100%;height:auto;border:1px solid #e5e5e5}figcaption{margin-top:8px;font-size:14px}</style></head><body>'
-        '<h1>Wet Wednesdays - T-shirts</h1><p>Front: the shield on the wearer\'s left chest (right-hand side as you look at the shirt). '
+        '<h1>Wet Wednesdays - T-shirts</h1><p>Front: the shield in the middle of the chest. '
         'Back: "Wet Wednesdays" on the upper back. Burgundy and beige only.</p><div class="g">'
         + ''.join(f'<figure><img src="{n}.svg" alt=""><figcaption>{c}</figcaption></figure>' for n, _, _, c in items) + '</div></body></html>')
 open(os.path.join(OUT, 'preview.html'), 'w', encoding='utf-8').write(html)
