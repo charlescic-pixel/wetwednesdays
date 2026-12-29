@@ -63,3 +63,28 @@ h2{font-size:clamp(26px,4vw,36px)}
 footer{border-top:2px solid var(--burgundy);padding:32px 24px;text-align:center}
 footer .script{font-size:40px}
 footer p{margin:8px 0 0;font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+
+/* product page */
+.crumbs{font-size:13px;margin:0 0 24px}
+.product{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:768px){.product{grid-template-columns:1fr}}
+.main{display:block;width:100%;padding:0;border:2px solid var(--burgundy);background:#fff;cursor:zoom-in}
+.main img{width:100%;aspect-ratio:1/1;object-fit:contain}
+.thumbs{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+.thumbs button{width:84px;padding:0;border:2px solid transparent;background:#fff;cursor:pointer}
+.thumbs button.on{border-color:var(--burgundy)}
+.thumbs img{width:100%;aspect-ratio:1/1;object-fit:contain}
+.price{margin:0 0 24px;font-weight:700}
+.sizes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.sizes span{border:2px solid var(--burgundy);min-width:48px;padding:6px 10px;text-align:center;font-weight:700;font-size:14px}
+.buy{width:100%;padding:14px;background:var(--burgundy);color:var(--beige);border:0;font:700 13px var(--label);letter-spacing:.18em;text-transform:uppercase;opacity:.6;margin-bottom:24px}
+details{border-top:2px solid var(--burgundy);padding:12px 0}
+details:last-child{border-bottom:2px solid var(--burgundy)}
+summary{cursor:pointer;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+details p,details ul{margin:12px 0 0}
+details ul{padding-left:20px}
+.lightbox{position:fixed;inset:0;background:var(--beige);z-index:20;display:flex;align-items:center;justify-content:center}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:90vw;max-height:90vh;object-fit:contain}
+.lightbox button{position:absolute;background:none;border:0;color:var(--burgundy);font-size:56px;cursor:pointer;line-height:1;padding:12px}
+.lb-close{top:8px;right:16px}.lb-prev{left:8px}.lb-next{right:8px}

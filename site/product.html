@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product · Wet Wednesdays</title>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<nav>
+  <a class="brand" href="index.html">Wet Wednesdays</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="tour.html">Tour</a></li>
+    <li><a href="clothing.html" aria-current="page">Clothing</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+<section>
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Home</a> / <a href="clothing.html">Clothing</a> / <span id="crumb"></span></p>
+    <div class="product">
+      <div class="gallery">
+        <button class="main" id="main" aria-label="View full size"><img id="mainimg" alt=""></button>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+      <div class="info">
+        <h1 id="title"></h1>
+        <p class="price">Price coming soon</p>
+        <p class="label">Size</p>
+        <div class="sizes" id="sizes"></div>
+        <button class="buy" disabled>Coming soon</button>
+        <details open><summary>Description</summary><p id="desc"></p></details>
+        <details><summary>Details</summary><ul id="details"></ul></details>
+        <details><summary>Care</summary><p>Wash cold, inside out. Do not tumble dry, so the print lasts.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="lightbox" id="lb" hidden>
+  <button class="lb-close" aria-label="Close">&times;</button>
+  <button class="lb-prev" aria-label="Previous">&lsaquo;</button>
+  <img id="lbimg" alt="">
+  <button class="lb-next" aria-label="Next">&rsaquo;</button>
+</div>
+<footer>
+  <p class="script">Wet Wednesdays</p>
+  <p>Est. 2026</p>
+</footer>
+<script src="js/nav.js"></script>
+<script src="js/product.js"></script>
+</body>
+</html>
