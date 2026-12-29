@@ -1,0 +1,65 @@
+/* Wet Wednesdays site. Two colours only: burgundy and beige. See ../../docs/COLOUR-PALETTE.md and FONT-PALETTE.md.
+   Layout idea (fixed top bar, burger menu on phones, image grids) follows the Merlin Fashion template. */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@700&family=Arimo:wght@400;700&family=Pinyon+Script&display=swap');
+:root{--burgundy:#991c20;--beige:#f9f7ef;
+  --display:'Libre Caslon Text',Georgia,serif;--label:'Arimo',Arial,sans-serif;--script:'Pinyon Script','Brush Script MT',cursive}
+*{box-sizing:border-box}
+body{margin:0;background:var(--beige);color:var(--burgundy);font-family:var(--label);line-height:1.6;padding-top:72px}
+a{color:inherit}
+img{max-width:100%;display:block}
+
+/* top bar */
+nav{position:fixed;top:0;left:0;right:0;height:72px;background:var(--beige);border-bottom:2px solid var(--burgundy);
+  display:flex;justify-content:space-between;align-items:center;padding:0 24px;z-index:10}
+.brand{font-family:var(--script);font-size:34px;text-decoration:none;line-height:1}
+.nav-links{display:flex;gap:32px;list-style:none;margin:0;padding:0}
+.nav-links a{font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
+.nav-links a:hover,.nav-links a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{display:block;width:26px;height:3px;background:var(--burgundy);margin:5px 0;transition:.3s}
+.burger.toggle span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger.toggle span:nth-child(2){opacity:0}
+.burger.toggle span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media(max-width:768px){
+  .burger{display:block}
+  .nav-links{position:fixed;top:72px;right:0;width:60%;height:calc(100vh - 72px);background:var(--burgundy);
+    flex-direction:column;align-items:center;justify-content:flex-start;padding-top:40px;gap:28px;
+    transform:translateX(100%);transition:transform .4s ease}
+  .nav-links.nav-active{transform:none}
+  .nav-links a{color:var(--beige)}
+}
+
+/* layout */
+section{padding:64px 24px}
+.wrap{max-width:960px;margin:0 auto}
+h1,h2{font-family:var(--display);font-weight:700;margin:0 0 16px;line-height:1.15}
+h1{font-size:clamp(32px,6vw,52px)}
+h2{font-size:clamp(26px,4vw,36px)}
+.label{font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 12px}
+.script{font-family:var(--script);font-size:clamp(48px,10vw,88px);line-height:1;margin:0}
+.rule{border:0;border-top:2px solid var(--burgundy);margin:0}
+
+/* hero */
+.hero{text-align:center;padding:72px 24px}
+.hero img{width:260px;margin:0 auto 16px}
+.hero p.line{font-size:18px;margin:16px 0 0}
+
+/* burgundy band (inverse) */
+.band{background:var(--burgundy);color:var(--beige)}
+
+/* tour list */
+.tour{list-style:none;margin:24px 0 0;padding:0}
+.tour li{display:flex;justify-content:space-between;gap:16px;border-top:2px solid currentColor;padding:14px 0}
+.tour li:last-child{border-bottom:2px solid currentColor}
+.tour b{font-family:var(--display);text-transform:uppercase;letter-spacing:.04em}
+
+/* image grids */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:24px}
+.card{border:2px solid var(--burgundy);background:var(--beige);color:var(--burgundy)}
+.card img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.card p{margin:0;padding:12px 16px;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;border-top:2px solid var(--burgundy)}
+.card.print img{object-fit:contain;padding:16px}
+
+footer{border-top:2px solid var(--burgundy);padding:32px 24px;text-align:center}
+footer .script{font-size:40px}
+footer p{margin:8px 0 0;font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
