@@ -29,6 +29,8 @@ def embed(name, invert, x, y, width):
 def shirt(shirt_col, back, extra):
     ink = C if shirt_col == B else B
     inv = shirt_col == B
+    if not inv:   # beige shirt: no red outline (it sits on a light grey background instead)
+        return f'<path d="{SHIRT_BACK if back else SHIRT}" fill="{shirt_col}"/>' + extra(inv)
     return (f'<path d="{SHIRT_BACK if back else SHIRT}" fill="{shirt_col}" stroke="{ink}" stroke-width="3" stroke-linejoin="round"/>'
             f'<path d="{COLLAR_BACK if back else COLLAR}" fill="none" stroke="{ink}" stroke-width="3" stroke-linecap="round"/>' + extra(inv))
 
@@ -37,7 +39,7 @@ def tee(shirt_col, front_logo):
     # front: small shield in the middle of the chest; back: name and bar list, upper back
     front = shirt(shirt_col, False, lambda inv: embed(front_logo, inv, 300 - 50, 122, 100))
     back = shirt(shirt_col, True, lambda inv: embed('back-print', inv, 300 - 145, 72, 290))
-    bg = C if shirt_col == B else '#FFFFFF'
+    bg = C if shirt_col == B else '#E4E4E6'
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640"><rect width="1200" height="640" fill="{bg}"/>'
             f'<g>{front}</g><g transform="translate(600 0)">{back}</g></svg>\n')
 
