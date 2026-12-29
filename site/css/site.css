@@ -41,7 +41,7 @@ h2{font-size:clamp(26px,4vw,36px)}
 
 /* hero */
 .hero{text-align:center;padding:72px 24px}
-.hero img{width:260px;margin:0 auto 16px}
+.hero img{width:260px;margin:0 auto 0}
 .hero p.line{font-size:18px;margin:16px 0 0}
 
 /* burgundy band (inverse) */
