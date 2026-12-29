@@ -128,10 +128,10 @@ logos['shield-outline-front'] = _front('outline', B)
 BARS = [('The Grey Lynn Firehouse', 'Grey Lynn'), ('Good George', 'North Wharf'),
         ('Grand Central', 'Ponsonby'), ('Hoppers Bar', 'Ponsonby')]   # venues on the back of the shirt: (bar, suburb)
 _back = ('<g transform="translate(0 60) scale(1 1.3) translate(0 -60)">' + text(NAME, 56, 190, 60, B, True, 0, 'middle', 'script') + '</g>' +   # title made 30% taller
-         text('Auckland Bar Tour 2026', 8.5, 57, 94, B, False, 1.5, 'start') +
+         text('Auckland Bar Tour 2026', 8.5, 193, 94, B, False, 1.5, 'middle') +
          f'<rect x="57" y="98" width="272" height="0.8" fill="{B}"/>' +   # underline under the subtitle
-         ''.join(text(b.upper(), 6.5, 57, 132 + i * 13, B, True, 0.7, 'start', 'display') +
-                 text(loc, 5.8, 329, 132 + i * 13, B, False, 0.4, 'end', 'label') for i, (b, loc) in enumerate(BARS)))   # columns: bar, suburb
+         ''.join(text(b.upper(), 6.5, 100, 132 + i * 13, B, True, 0.7, 'start', 'display') +
+                 text(loc, 5.8, 248, 132 + i * 13, B, False, 0.4, 'start', 'label') for i, (b, loc) in enumerate(BARS)))   # columns: bar, suburb
 logos['back-print'] = f'<svg xmlns="http://www.w3.org/2000/svg" width="380" height="212" viewBox="0 0 380 212">{_back}</svg>\n'
 logos['wordmark'] = f'<svg xmlns="http://www.w3.org/2000/svg" width="380" height="110" viewBox="0 0 380 110">{text(NAME, 60, 190, 70, B, True, 0, "middle", "script")}</svg>\n'
 
